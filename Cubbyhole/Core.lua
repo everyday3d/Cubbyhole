@@ -24,7 +24,7 @@ local HELP = "/cubby opens or closes the box. Also: /cubby options, /cubby lock,
 
 -- Forever Lazy's box is on the screen
 function addon.Elsewhere()
-    local theirs = _G.ForeverCubbyhole
+    local theirs = _G.ForeverLazyButtonBox
     return theirs ~= nil and theirs.IsShown ~= nil and theirs:IsShown() and true or false
 end
 addon.QUIET = QUIET

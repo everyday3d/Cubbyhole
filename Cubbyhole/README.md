@@ -21,6 +21,12 @@ For WoW Forever. Cubbyhole puts **ONE BUTTON** by the minimap and stuffs **EVERY
 | `/cubby options` | the settings page |
 | `/cubby lock`, `/cubby close`, `/cubby reset` | locked! self-closing! back by the map! |
 
+**Right-click** the button for a menu: lock it, pick a skin, set the row size.
+
+## Something not working?
+
+Type `/cubby debug` in chat. It prints your version and any errors from this addon since you logged in. Do the thing that goes wrong, then type it. Screenshot the lines and send them with your report.
+
 ## WANT THE WHOLE PACKAGE?!
 
 [**Forever Lazy**](https://www.curseforge.com/wow/addons/foreverlazy) has this box built in, PLUS an arrow, a quest map, bags and a whole lot MORE! Box ticked over there? This one steps aside!

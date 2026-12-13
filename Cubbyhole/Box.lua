@@ -149,6 +149,75 @@ local function Open(open)
     box.panel:SetShown(open)
 end
 
+-- the right-click menu: the settings, without opening the game's Options
+local menu
+local function MenuItems()
+    local db = DB()
+    local function Tick(on) return on and "|cff6bd16b[x]|r " or "[ ] " end
+    local items = {
+        { text = Tick(db.lock) .. "Lock the button in place", fn = function() db.lock = not db.lock or nil end },
+        { text = Tick(db.close) .. "Close when the mouse leaves", fn = function() db.close = not db.close or nil end },
+        { text = "More buttons per row (" .. (db.row or 5) .. ")", fn = function() db.row = math.min(12, (db.row or 5) + 1); Seat() end },
+        { text = "Fewer buttons per row", fn = function() db.row = math.max(1, (db.row or 5) - 1); Seat() end },
+    }
+    for _, s in ipairs(addon.SKINS) do
+        items[#items + 1] = { text = Tick(addon.SkinPick().key == s.key) .. s.name, fn = function() addon.SetSkin(s.key) end }
+    end
+    items[#items + 1] = { text = "Put the button back by the minimap", fn = function() addon.Reset() end }
+    items[#items + 1] = { text = "All options...", fn = function() menu:Hide(); if addon.OpenOptions then addon.OpenOptions() end end }
+    items[#items + 1] = { text = "Close this menu", fn = function() menu:Hide() end }
+    return items
+end
+addon.MenuItems = MenuItems
+
+local function DrawMenu()
+    local items = MenuItems()
+    for i, item in ipairs(items) do
+        local row = menu.rows[i]
+        if not row then
+            row = CreateFrame("Button", nil, menu)
+            row:SetSize(224, 18)
+            row:SetPoint("TOPLEFT", 8, -26 - (i - 1) * 18)
+            row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+            row.text = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            row.text:SetPoint("LEFT", 4, 0)
+            row:SetScript("OnClick", function(self)
+                self.fn()
+                if menu:IsShown() then DrawMenu() end      -- show the new ticks
+            end)
+            menu.rows[i] = row
+        end
+        row.fn = item.fn
+        row.text:SetText(item.text)
+    end
+    menu:SetSize(240, 34 + #items * 18)
+end
+
+local function ToggleMenu()
+    if not menu then
+        menu = CreateFrame("Frame", "CubbyholeMenu", UIParent, "BackdropTemplate")
+        menu:SetFrameStrata("DIALOG")
+        menu:SetClampedToScreen(true)
+        menu:EnableMouse(true)
+        menu:SetBackdrop({ bgFile = WHITE, edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 14,
+            insets = { left = 3, right = 3, top = 3, bottom = 3 } })
+        menu:SetBackdropColor(0.06, 0.07, 0.1, 0.96)
+        local title = menu:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+        title:SetPoint("TOPLEFT", 12, -9)
+        title:SetText("Cubbyhole")
+        menu.rows = {}
+        menu:Hide()
+        if UISpecialFrames then UISpecialFrames[#UISpecialFrames + 1] = "CubbyholeMenu" end      -- Escape closes it
+    end
+    if menu:IsShown() then menu:Hide(); return end
+    local x, y = box.button:GetCenter()
+    local point, relative, gap = addon.Corner(x or 0, y or 0, UIParent:GetWidth(), UIParent:GetHeight())
+    menu:ClearAllPoints()
+    menu:SetPoint(point, box.button, relative, gap, 0)
+    DrawMenu()
+    menu:Show()
+end
+
 local function Make()
     local button = CreateFrame("Button", "CubbyholeButton", UIParent)
     button:SetSize(34, 34)
@@ -171,7 +240,17 @@ local function Make()
     panel.empty:SetText("No addon buttons yet")
     panel:Hide()
     box = { button = button, panel = panel, buttons = {}, has = {}, away = 0 }
-    button:SetScript("OnClick", function() Open(not panel:IsShown()) end)
+    button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    button:SetScript("OnClick", function(_, which)
+        if which == "RightButton" then
+            Open(false)
+            if GameTooltip then GameTooltip:Hide() end
+            ToggleMenu()
+        else
+            if menu then menu:Hide() end
+            Open(not panel:IsShown())
+        end
+    end)
     button:SetScript("OnDragStart", function(self)
         if DB().lock then return end
         Open(false)
@@ -191,7 +270,7 @@ local function Make()
         if not GameTooltip then return end
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:SetText("Addon buttons")
-        GameTooltip:AddLine(DB().lock and "Click to open or close." or "Click to open or close. Drag to move.", 1, 1, 1)
+        GameTooltip:AddLine(DB().lock and "Click to open or close. Right-click for the menu." or "Click to open or close. Right-click for the menu. Drag to move.", 1, 1, 1)
         GameTooltip:Show()
     end)
     button:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
