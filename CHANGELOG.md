@@ -3,7 +3,7 @@
 Fully restart the game after updating (this version adds a new file).
 
 ### New
-- **SOMETHING BROKE?!** Type `/cubby debug`! It SPILLS your version and every error! OHHHH!
+- **Debug command:** `/cubby debug` prints your version and any errors.
 - **RIGHT-CLICK IT!** A MENU! Lock it, skin it, size it, RIGHT THERE!
 
 ### Fixed
