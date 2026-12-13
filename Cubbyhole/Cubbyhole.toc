@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: Cubbyhole
+## Notes: One button by the minimap that holds every addon's minimap button.
+## Version: 0.1.0
+## Author: everyday3d
+## License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Cubbyhole\media\icon
+## X-Curse-Project-ID: 1872300
+## SavedVariables: CubbyholeDB
+## OptionalDeps: ForeverLazy
+
+Core.lua
+Box.lua
+UpdateCheck.lua
+Options.lua
