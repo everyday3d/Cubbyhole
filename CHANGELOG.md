@@ -9,6 +9,13 @@ Fully restart the game after updating (this version adds a new file).
 ### Fixed
 - With Forever Lazy's button box on, Cubbyhole steps aside like it was supposed to!
 
+## 0.1.2
+
+Fully restart the game after updating.
+
+### New
+- **WHAT'S NEW, RIGHT THERE IN CHAT!** OHHHHH! Update, log in, and it TELLS you what changed! ONCE!
+
 ## 0.1.0
 
 ### New
