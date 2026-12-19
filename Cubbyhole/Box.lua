@@ -28,6 +28,7 @@ end
 
 local box
 local seating = false
+local told = false
 local PINS = { "^HandyNotes", "^TomTom", "^HereBeDragons", "^Questie", "^GatherMate", "^EasyFind", "^[Pp]in", "Pin%d*$" }
 
 function addon.IsAddonButton(name)
@@ -95,8 +96,23 @@ end
 
 local function IconLibrary() return LibStub and LibStub("LibDBIcon-1.0", true) end
 
+-- let go of the buttons we hold (another box has them now)
+local function Release()
+    for _, b in ipairs(box.buttons) do b.boxX, b.boxY = nil, nil end
+    box.buttons, box.has = {}, {}
+end
+
 local function Collect()
-    if not box or addon.Elsewhere() then return end
+    if not box then return end
+    if addon.Elsewhere() then
+        -- OneForAll makes its bar a moment after login: when it shows up, give the buttons to it and step aside
+        Release()
+        box.panel:Hide()
+        box.button:Hide()
+        if not told then told = true; addon.Print(addon.QUIET) end
+        return
+    end
+    box.button:Show()
     local found = false
     local lib = IconLibrary()
     if lib and lib.GetButtonList then
@@ -307,7 +323,6 @@ function addon.Toggle()
     if box then Open(not box.panel:IsShown()) end
 end
 
-local told = false
 local function Start()
     if box then Collect(); return end
     if not Minimap then return end

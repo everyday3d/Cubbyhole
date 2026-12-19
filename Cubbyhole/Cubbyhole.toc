@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: Cubbyhole
 ## Notes: One button by the minimap that holds every addon's minimap button.
-## Version: 0.1.2
-## X-Whats-New: 0.1.2 | WHAT'S NEW now shows up RIGHT HERE in chat! OHHHHH!
+## Version: 0.1.3
+## X-Whats-New: 0.1.3 | With OneForAll collecting the minimap buttons, Cubbyhole stays out of the way instead of sitting EMPTY!
 ## Author: everyday3d
 ## License: GPL-3.0-or-later
 ## IconTexture: Interface\AddOns\Cubbyhole\media\icon

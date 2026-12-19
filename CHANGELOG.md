@@ -1,3 +1,8 @@
+## 0.1.3
+
+### Fixed
+- **NO MORE EMPTY BOX!** With OneForAll collecting the minimap buttons, Cubbyhole used to sit there with nothing in it. Now it steps aside and tells you once, and OneForAll keeps the buttons.
+
 ## 0.1.1
 
 Fully restart the game after updating (this version adds a new file).

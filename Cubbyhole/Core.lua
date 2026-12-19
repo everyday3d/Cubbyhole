@@ -1,5 +1,5 @@
 -- Cubbyhole: settings, printing and /cubby. Box.lua is the button and the box itself.
--- With Forever Lazy's own button box switched on, that one holds the buttons and this addon stays quiet.
+-- With Forever Lazy's own button box switched on, or OneForAll collecting minimap buttons, that one holds the buttons and this addon stays quiet.
 local ADDON, ns = ...
 
 local addon = {}
@@ -19,13 +19,13 @@ function addon.InitDB()
 end
 function addon.GetDB() return db end
 
-local QUIET = "Forever Lazy's button box is on, so it has the buttons. Cubbyhole is staying out of the way."
+local QUIET = "Another button box has the buttons (Forever Lazy's or OneForAll's), so Cubbyhole is staying out of the way."
 local HELP = "/cubby opens or closes the box. Also: /cubby options, /cubby lock, /cubby close, /cubby reset"
 
--- Forever Lazy's box is on the screen
+-- Forever Lazy's box is on the screen, or OneForAll's "Collect minimap buttons" bar is (its button is the "1")
+local function Showing(frame) return frame ~= nil and frame.IsShown ~= nil and frame:IsShown() and true or false end
 function addon.Elsewhere()
-    local theirs = _G.ForeverLazyButtonBox
-    return theirs ~= nil and theirs.IsShown ~= nil and theirs:IsShown() and true or false
+    return Showing(_G.ForeverLazyButtonBox) or Showing(_G.OneForAllMinimapCollector)
 end
 addon.QUIET = QUIET
 
