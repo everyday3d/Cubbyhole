@@ -1,3 +1,11 @@
+## 0.1.4
+
+Fully restart the game after updating (this version adds a new file).
+
+### New
+- **ONE WHAT'S NEW WINDOW FOR ALL OF MY ADDONS!** OHHHH! After an update it opens by itself, lists every addon you have with its logo, and you can open it any time with `/cubby new`.
+- A shout out to the guild Leave it to Cleaver.
+
 ## 0.1.3
 
 ### Fixed

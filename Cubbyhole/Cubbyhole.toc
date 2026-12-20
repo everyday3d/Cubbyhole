@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: Cubbyhole
 ## Notes: One button by the minimap that holds every addon's minimap button.
-## Version: 0.1.3
-## X-Whats-New: 0.1.3 | With OneForAll collecting the minimap buttons, Cubbyhole stays out of the way instead of sitting EMPTY!
+## Version: 0.1.4
+## X-Whats-New: 0.1.4 | ONE WHAT'S NEW WINDOW FOR ALL MY ADDONS! Type /cubby new to open it. Restart the game.
 ## Author: everyday3d
 ## License: GPL-3.0-or-later
 ## IconTexture: Interface\AddOns\Cubbyhole\media\icon
@@ -10,6 +10,7 @@
 ## SavedVariables: CubbyholeDB, CubbyholeSeen
 ## OptionalDeps: ForeverLazy
 
+WhatsNew.lua
 Debug.lua
 Core.lua
 Box.lua
