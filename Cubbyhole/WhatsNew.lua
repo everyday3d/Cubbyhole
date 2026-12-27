@@ -1,6 +1,10 @@
 -- What's new, shown in the What's new window. Made from CHANGELOG.md by tools\make_whatsnew.ps1: do not edit by hand.
 local ADDON, ns = ...
 ns.NewsData = {
+    { version = "0.2.0", changes = {
+        "The options page has a new look: a title band, a switch for each setting and teal buttons.",
+        "Fully quit and restart the game after updating (there is a new file).",
+    } },
     { version = "0.1.4", changes = {
         "Fully restart the game after updating (this version adds a new file).",
         "ONE WHAT'S NEW WINDOW FOR ALL OF MY ADDONS! OHHHH! After an update it opens by itself, lists every addon you have with its logo, and you can open it any time with /cubby new.",

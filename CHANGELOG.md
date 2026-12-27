@@ -1,3 +1,9 @@
+## 0.2.0
+
+### Changed
+- The options page has a new look: a title band, a switch for each setting and teal buttons.
+- Fully quit and restart the game after updating (there is a new file).
+
 ## 0.1.4
 
 Fully restart the game after updating (this version adds a new file).
