@@ -30,3 +30,9 @@ Type `/cubby debug` in chat. It prints your version and any errors from this add
 ## WANT THE WHOLE PACKAGE?!
 
 [**Forever Lazy**](https://www.curseforge.com/wow/addons/foreverlazy) has this box built in, PLUS an arrow, a quest map, bags and a whole lot MORE! Box ticked over there? This one steps aside!
+
+## Get BoxerUI
+
+[![BoxerUI: the all-in-one UI](https://raw.githubusercontent.com/everyday3d/BoxerUI/main/art/header.png)](https://www.curseforge.com/wow/addons/boxerui)
+
+**[BoxerUI](https://www.curseforge.com/wow/addons/boxerui)** is our all-in-one UI: one download, one glass look, one very good boxer.
