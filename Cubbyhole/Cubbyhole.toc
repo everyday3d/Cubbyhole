@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: Cubbyhole
 ## Notes: One button by the minimap that holds every addon's minimap button.
-## Version: 0.2.0
-## X-Whats-New: 0.2.0 | A new look for the options page. Restart the game.
+## Version: 0.2.1
+## X-Whats-New: 0.2.1 | Rounder corners and switches.
 ## Author: everyday3d
 ## License: GPL-3.0-or-later
 ## IconTexture: Interface\AddOns\Cubbyhole\media\icon
